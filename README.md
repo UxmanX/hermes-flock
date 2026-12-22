@@ -13,12 +13,19 @@
 **Zero-daemon JIT multi-agent orchestrator for Hermes Agent: cross-family blind councils, isolated git-worktree coding races, build-verify loops, `@mention` peer swarms, live Web UI, and 12-tool MCP server.**
 
 <p align="center">
-  <img src="https://raw.githubusercontent.com/UxmanX/hermes-flock/main/docs/assets/flock_board_showcase.png" alt="hermes-flock live web dashboard showing an isolated git-worktree multi-family code race, #seq coordination board, and worker family telemetry" width="100%" />
+  <img src="https://raw.githubusercontent.com/UxmanX/hermes-flock/main/docs/assets/hermes_flock_demo.gif" alt="hermes-flock animated demo showing 3 model families racing in isolated git worktrees, deterministic pytest verification, blind cross-family judge verdict, and one-command merge" width="100%" />
 </p>
 
 <p align="center">
+  <img src="https://raw.githubusercontent.com/UxmanX/hermes-flock/main/docs/assets/flock_board_showcase.png" alt="hermes-flock live web dashboard showing an isolated git-worktree multi-family code race, #seq coordination board, and worker family telemetry" width="100%" />
+</p>
+
+<details>
+<summary><strong>View 4-topology architecture overview diagram</strong></summary>
+<p align="center">
   <img src="https://raw.githubusercontent.com/UxmanX/hermes-flock/main/docs/assets/topologies_overview.png" alt="hermes-flock four core zero-daemon JIT orchestration topologies: Blind Council, Worktree Race, Build-Verify, and @mention Flock-Loop" width="100%" />
 </p>
+</details>
 
 ---
 
