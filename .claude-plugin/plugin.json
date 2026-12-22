@@ -1,0 +1,39 @@
+{
+  "name": "hermes-flock",
+  "displayName": "Hermes Flock",
+  "version": "0.1.0",
+  "description": "Zero-daemon JIT multi-agent orchestrator for Hermes Agent: cross-family blind councils, isolated git-worktree coding races, build-verify loops, @mention peer swarms, live Web UI, and 12-tool MCP server.",
+  "author": {
+    "name": "UxmanX",
+    "url": "https://github.com/UxmanX"
+  },
+  "homepage": "https://github.com/UxmanX/hermes-flock",
+  "repository": "https://github.com/UxmanX/hermes-flock",
+  "license": "MIT",
+  "keywords": [
+    "hermes-agent",
+    "multi-agent",
+    "agent-orchestration",
+    "llm-council",
+    "git-worktree",
+    "build-verify",
+    "swarm",
+    "mcp",
+    "mcp-server",
+    "cli",
+    "developer-tools"
+  ],
+  "skills": [
+    "./skills/hermes-flock"
+  ],
+  "mcpServers": {
+    "hermes-flock": {
+      "command": "uvx",
+      "args": [
+        "--from",
+        "hermes-flock[mcp]",
+        "hermes-flock-mcp"
+      ]
+    }
+  }
+}

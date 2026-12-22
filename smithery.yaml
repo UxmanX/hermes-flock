@@ -1,0 +1,27 @@
+# Smithery MCP server manifest: https://smithery.ai/docs/config#smitheryyaml
+startCommand:
+  type: stdio
+  configSchema:
+    type: object
+    properties:
+      hermesHome:
+        type: string
+        title: Hermes Home Directory (Optional)
+        description: Optional path to your Hermes Agent home directory. Leave blank for automatic cross-platform discovery.
+      mockMode:
+        type: boolean
+        title: Deterministic Mock Mode (Optional)
+        description: Enable zero-API deterministic execution across councils, git-worktree races, build-verify loops, and @mention flocks.
+        default: false
+    required: []
+  commandFunction: |-
+    (config) => {
+      const env = {};
+      if (config && config.hermesHome) env.HERMES_HOME = config.hermesHome;
+      if (config && config.mockMode) env.HERMES_FLOCK_MOCK = "1";
+      return {
+        command: "uvx",
+        args: ["--from", "hermes-flock[mcp]", "hermes-flock-mcp"],
+        env
+      };
+    }

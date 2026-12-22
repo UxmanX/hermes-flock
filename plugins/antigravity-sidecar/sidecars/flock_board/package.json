@@ -1,0 +1,6 @@
+{
+  "name": "flock_board",
+  "version": "0.1.0",
+  "type": "module",
+  "description": "Read-only Antigravity sidecar board for hermes-flock live telemetry"
+}

@@ -1,0 +1,23 @@
+[
+  {
+    "name": "architect",
+    "role": "architect",
+    "brief": "Analyze the goal, define clear module contracts and failure modes, and hand off concrete implementation criteria to @builder.",
+    "standby": false,
+    "worktree": false
+  },
+  {
+    "name": "builder",
+    "role": "builder",
+    "brief": "Implement the design specified by @architect with clean types and unit tests, then @mention @reviewer when ready for adversarial audit.",
+    "standby": false,
+    "worktree": false
+  },
+  {
+    "name": "reviewer",
+    "role": "verifier",
+    "brief": "Standby cross-family security and correctness specialist. Only activated when @mentioned to audit edge cases, concurrency invariants, and test coverage.",
+    "standby": true,
+    "worktree": false
+  }
+]

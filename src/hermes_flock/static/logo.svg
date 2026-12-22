@@ -1,0 +1,20 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="128" height="128" viewBox="0 0 128 128" fill="none">
+  <defs>
+    <linearGradient id="hf-bg" x1="12" y1="12" x2="116" y2="116" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#0F172A"/>
+      <stop offset="100%" stop-color="#1E293B"/>
+    </linearGradient>
+    <linearGradient id="hf-ring" x1="12" y1="12" x2="116" y2="116" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#38BDF8"/>
+      <stop offset="50%" stop-color="#818CF8"/>
+      <stop offset="100%" stop-color="#34D399"/>
+    </linearGradient>
+  </defs>
+  <rect x="10" y="10" width="108" height="108" rx="26" fill="url(#hf-bg)" stroke="url(#hf-ring)" stroke-width="4"/>
+  <path d="M64 34L36 86H92L64 34Z" stroke="#475569" stroke-width="3.5" stroke-linejoin="round"/>
+  <path d="M64 34V65M64 65L36 86M64 65L92 86" stroke="#38BDF8" stroke-width="3.8" stroke-linecap="round"/>
+  <circle cx="64" cy="34" r="10.5" fill="#A78BFA" stroke="#F8FAFC" stroke-width="2.5"/>
+  <circle cx="36" cy="86" r="10.5" fill="#38BDF8" stroke="#F8FAFC" stroke-width="2.5"/>
+  <circle cx="92" cy="86" r="10.5" fill="#34D399" stroke="#F8FAFC" stroke-width="2.5"/>
+  <circle cx="64" cy="65" r="7.5" fill="#FBBF24" stroke="#0F172A" stroke-width="2.5"/>
+</svg>

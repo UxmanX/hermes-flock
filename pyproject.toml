@@ -1,0 +1,89 @@
+[build-system]
+requires = ["setuptools>=61.0", "wheel"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "hermes-flock"
+version = "0.1.0"
+description = "Zero-daemon JIT multi-agent orchestrator for Hermes Agent: cross-family councils, git-worktree coding races, build-verify loops, live web UI & MCP server."
+readme = "README.md"
+license = { text = "MIT" }
+requires-python = ">=3.10"
+authors = [
+    { name = "Usman Saleem" },
+]
+keywords = [
+    "hermes-agent",
+    "multi-agent",
+    "agent-orchestration",
+    "llm-council",
+    "git-worktree",
+    "mcp",
+    "mcp-server",
+    "ai-agents",
+    "cli",
+    "model-context-protocol",
+]
+classifiers = [
+    "Development Status :: 4 - Beta",
+    "Intended Audience :: Developers",
+    "License :: OSI Approved :: MIT License",
+    "Operating System :: OS Independent",
+    "Programming Language :: Python :: 3",
+    "Programming Language :: Python :: 3.10",
+    "Programming Language :: Python :: 3.11",
+    "Programming Language :: Python :: 3.12",
+    "Programming Language :: Python :: 3.13",
+    "Topic :: Software Development :: Libraries :: Python Modules",
+    "Topic :: Software Development :: Build Tools",
+]
+dependencies = [
+    "pyyaml>=6.0",
+    "pydantic>=2.0",
+]
+
+[project.optional-dependencies]
+mcp = [
+    "mcp>=1.2.0",
+]
+dev = [
+    "pytest>=8.0",
+    "ruff>=0.6.0",
+    "build>=1.2.0",
+    "twine>=5.0.0",
+]
+all = [
+    "mcp>=1.2.0",
+]
+
+[project.scripts]
+hermes-flock = "hermes_flock.cli:main"
+hflock = "hermes_flock.cli:main"
+hermes-flock-mcp = "hermes_flock.mcp_server:main"
+
+[project.urls]
+Homepage = "https://github.com/UxmanX/hermes-flock"
+Repository = "https://github.com/UxmanX/hermes-flock"
+Issues = "https://github.com/UxmanX/hermes-flock/issues"
+Documentation = "https://github.com/UxmanX/hermes-flock#readme"
+
+[tool.setuptools]
+include-package-data = true
+
+[tool.setuptools.packages.find]
+where = ["src"]
+
+[tool.setuptools.package-data]
+hermes_flock = ["static/*"]
+
+[tool.ruff]
+target-version = "py310"
+line-length = 100
+
+[tool.ruff.lint]
+select = ["E", "F", "I", "W"]
+ignore = ["E501"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+addopts = "-q"

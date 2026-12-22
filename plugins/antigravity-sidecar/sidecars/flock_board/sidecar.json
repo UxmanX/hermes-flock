@@ -1,0 +1,21 @@
+{
+  "command": "node",
+  "args": ["main.mjs"],
+  "restart_policy": "on-failure",
+  "display_name": "Hermes Flock",
+  "description": "Live sidecar board for Hermes Flock JIT runs: cross-family councils, git-worktree races, build-verify audits, @mention swarms, and worker telemetry.",
+  "has_web_ui": true,
+  "agent_permissions": {
+    "allows_user_interactions": false
+  },
+  "ui_config": {
+    "display_name": "Hermes Flock",
+    "views": [
+      {
+        "path": "/",
+        "entrypoint": "SIDECAR_UI_ENTRYPOINT_AUX_PANE",
+        "title": "Hermes Flock"
+      }
+    ]
+  }
+}

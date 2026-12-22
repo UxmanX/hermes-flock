@@ -1,0 +1,68 @@
+# hermes-flock
+
+> Zero-daemon JIT multi-agent orchestrator for Hermes Agent: cross-family blind councils, isolated git-worktree coding races with deterministic test verification, guaranteed different-family build-verify loops, peer-to-peer `@mention` swarms with standby specialists, standalone live Web UI, `--json`/`--mock` CLI (`hermes-flock` / `hflock`), 12-tool MCP server (`hermes-flock-mcp`), and Agent Skill.
+
+## Install
+
+- Python / CLI: `pip install hermes-flock`
+- Python + MCP Server: `pip install "hermes-flock[mcp]"`
+- Zero-install MCP Server: `uvx --from "hermes-flock[mcp]" hermes-flock-mcp`
+- Agent Skill: `npx skills add UxmanX/hermes-flock`
+- Claude Code Plugin: `/plugin marketplace add UxmanX/hermes-flock` then `/plugin install hermes-flock@uxmanx-hermes-flock`
+
+## Core Capabilities
+
+1. **Dynamic Cross-Family Discovery & Role Routing (`hermes_flock.config`, `hermes_flock.catalog`, `hermes_flock.roles`)**: Cross-platform Hermes discovery (`HERMES_HOME`, `~/.hermes`, `%LOCALAPPDATA%\hermes`), strict secret redaction, automatic family inference (`anthropic`, `openai`, `google`, `deepseek`, `xai`, `meta`, `mistral`, `qwen`, `local`), 9 cognitive roles, guaranteed different-family verifier selection, and `flock.toml` overrides.
+2. **5 Zero-Daemon JIT Orchestration Topologies (`hermes_flock.ensemble`)**:
+   - `run_council`: parallel cross-family proposals, blind shuffled anonymization (`Proposal A/B/C`), and independent Red-Team Judge synthesis.
+   - `run_code_race` & `merge_race_winner`: Best-of-N coding in isolated git worktrees with symlink/copy hydration, deterministic `verify_cmd`, `base_sha` unified diffs, blind judging, and clean merge/cherry-pick.
+   - `run_build_verify`: optional Scout → Builder → deterministic `verify_cmd` → guaranteed different-family Adversarial Reviewer → automated `--resume` fix rounds.
+   - `run_flock_loop`: autonomous peer-to-peer `@mention` swarm loop with standby specialists, `--resume` continuity, `[done]` completion, and `#seq` message board persistence.
+   - `run_flock`: parallel fan-out across independent task slices with optional synthesis.
+3. **Transactional Storage & Zero-API Mock Backend (`hermes_flock.store`, `hermes_flock.worktree`, `hermes_flock.runner`)**: Cross-platform `msvcrt`/`fcntl` file locking, atomic `BridgeRegistry`, fenced `LiveTelemetryStore` (`flock_live.json`), read-only SQLite `state.db` queries, Windows `CREATE_NO_WINDOW` process safety, and deterministic `--mock` mode (`HERMES_FLOCK_MOCK=1`) supporting real git worktrees with zero API keys.
+4. **Zero-Dependency Live Web Dashboard & Antigravity Sidecar (`hermes_flock.ui_server`, `plugins/antigravity-sidecar/`)**: Pure-Python stdlib HTTP server with ETag `304`, dark/light themes, built-in `--demo` preview, `#seq` `@mention` board feed, and worker family cards.
+
+## CLI Commands (`hermes-flock` / `hflock`, All Support `--json` & `--mock`)
+
+- `hermes-flock init [-o flock.toml]`: Generate starter `flock.toml`
+- `hermes-flock discover --json`: Discover sanitized Hermes profiles & model aliases
+- `hermes-flock roles --json`: Show dynamic cognitive role routing matrix
+- `hermes-flock council "<question>" --preset balanced --json`: Blind cross-family council
+- `hermes-flock race "<prompt>" --repo . --verify-cmd "pytest -q" --json`: Isolated git-worktree code race
+- `hermes-flock merge <target> --cleanup --json`: Merge winning race worktree branch
+- `hermes-flock build-verify "<task>" --scout --verify-cmd "pytest -q" --json`: Cross-family build-verify fix loop
+- `hermes-flock flock-loop --title ... --goal ... --workers-file examples/workers_demo.json --json`: Autonomous `@mention` loop
+- `hermes-flock flock --title ... --tasks-file tasks.json --synthesize --json`: Parallel fan-out
+- `hermes-flock spawn "<prompt>" --role architect --wait --json`: Spawn a single JIT worker
+- `hermes-flock send <target> "<prompt>" --wait --json`: Resume an existing worker via `--resume`
+- `hermes-flock status --json`: Inspect live workers, swarms, and `#seq` boards
+- `hermes-flock wait --swarm <swarm_id> --mode all --json`: Wait for workers/swarm
+- `hermes-flock cancel <target> --cleanup-worktree --json`: Terminate a running worker
+- `hermes-flock sessions <list|read|delete|rename|cleanup> --json`: Manage flock/Hermes sessions
+- `hermes-flock worktree <diff|remove> <target> --json`: Inspect or remove worker git worktrees
+- `hermes-flock ui [--demo] [--port 8765] [--no-open]`: Launch standalone local Web Dashboard
+
+## MCP Tools (`hermes-flock-mcp`, 12 Tools)
+
+- `discover_hermes_catalog`
+- `list_roles`
+- `run_council`
+- `run_code_race`
+- `merge_race_winner`
+- `run_build_verify`
+- `run_flock_loop`
+- `spawn_worker`
+- `send_to_worker`
+- `get_flock_status`
+- `cancel_worker`
+- `cleanup_sessions`
+
+## Key Documentation & Manifests
+
+- [README.md](https://github.com/UxmanX/hermes-flock/blob/main/README.md): Overview, visual dashboard showcase, topology diagram, comparison table, and quickstart
+- [AGENTS.md](https://github.com/UxmanX/hermes-flock/blob/main/AGENTS.md): Machine-readable module map and CLI/MCP contracts
+- [SKILL.md](https://github.com/UxmanX/hermes-flock/blob/main/SKILL.md): Agent Skills open-standard workflow instructions
+- [docs/mcp-setup.md](https://github.com/UxmanX/hermes-flock/blob/main/docs/mcp-setup.md): Copy-paste MCP configs for Claude Code, Claude Desktop, Cursor, VS Code, Windsurf, Antigravity, and Hermes Agent
+- [examples/flock.toml](https://github.com/UxmanX/hermes-flock/blob/main/examples/flock.toml): Annotated configuration template
+- [examples/workers_demo.json](https://github.com/UxmanX/hermes-flock/blob/main/examples/workers_demo.json): Multi-family `@mention` flock roster with standby specialist
+- [server.json](https://github.com/UxmanX/hermes-flock/blob/main/server.json): Official MCP Registry manifest (`io.github.UxmanX/hermes-flock`)

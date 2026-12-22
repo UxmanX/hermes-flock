@@ -1,0 +1,11 @@
+{
+  "name": "hermes-flock",
+  "displayName": "Hermes Flock",
+  "description": "Zero-daemon JIT multi-model orchestrator for Hermes Agent: cross-family councils, git-worktree coding races, build-verify loops, and @mention swarms with a live sidecar board.",
+  "logo": "assets/logo.svg",
+  "suggestedPrompts": [
+    "Run a cross-family hermes-flock council to evaluate this architecture",
+    "Run a hermes-flock worktree race with automated tests and judge the winning diff",
+    "Use hermes-flock build-verify to implement this change and cross-family audit it"
+  ]
+}

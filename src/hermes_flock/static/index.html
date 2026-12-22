@@ -1,0 +1,126 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="dark">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; img-src 'self' data:; style-src 'self' 'unsafe-inline'; script-src 'self'; frame-src 'none'; child-src 'none'">
+  <title>Hermes Flock — Live Dashboard</title>
+  <link rel="icon" type="image/svg+xml" href="/logo.svg">
+  <link rel="stylesheet" href="/styles.css">
+</head>
+<body>
+  <div id="loading" class="loading" aria-live="polite" aria-busy="true">
+    <div class="skel-stack">
+      <span class="skel skel-line" style="width: 42%; height: 16px"></span>
+      <span class="skel skel-line" style="width: 68%"></span>
+      <span class="skel skel-line" style="width: 84%"></span>
+    </div>
+    <p class="loading-caption">Connecting to Hermes Flock telemetry…</p>
+  </div>
+
+  <div id="app" class="app hidden">
+    <header class="header">
+      <div class="header-inner">
+        <div class="header-top">
+          <div class="title-wrap">
+            <img class="brand-logo" src="/logo.svg" width="26" height="26" alt="Hermes Flock">
+            <div class="title-col">
+              <div class="title-row">
+                <h1 id="header-title" class="header-title">Hermes Flock</h1>
+                <span id="mode-pill" class="badge mode-badge hidden"></span>
+                <span id="demo-badge" class="badge badge-demo hidden">DEMO PREVIEW</span>
+              </div>
+              <div id="header-sub" class="header-sub">Zero-daemon JIT multi-model orchestrator</div>
+            </div>
+          </div>
+
+          <div class="header-actions">
+            <button id="demo-toggle" type="button" class="action-btn" title="Toggle built-in demo preview">
+              <span class="action-dot"></span>
+              <span id="demo-toggle-label">Demo Preview</span>
+            </button>
+            <button id="theme-toggle" type="button" class="icon-btn" title="Toggle dark / light theme" aria-label="Toggle theme">
+              <svg id="theme-icon-sun" class="icon-svg" viewBox="0 0 20 20" fill="none" aria-hidden="true">
+                <circle cx="10" cy="10" r="3.5" stroke="currentColor" stroke-width="1.6"/>
+                <path d="M10 2.5v2M10 15.5v2M2.5 10h2M15.5 10h2M4.7 4.7l1.4 1.4M13.9 13.9l1.4 1.4M15.3 4.7l-1.4 1.4M6.1 13.9l-1.4 1.4" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/>
+              </svg>
+              <svg id="theme-icon-moon" class="icon-svg hidden" viewBox="0 0 20 20" fill="none" aria-hidden="true">
+                <path d="M15.8 12.6A6.5 6.5 0 0 1 7.4 4.2a6.5 6.5 0 1 0 8.4 8.4Z" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"/>
+              </svg>
+            </button>
+            <span id="live-pill" class="live-pill" title="Adaptive live polling (pauses when tab hidden)">
+              <span class="live-dot" aria-hidden="true"></span>
+              <span id="live-label">Idle</span>
+            </span>
+          </div>
+        </div>
+
+        <div class="header-controls">
+          <label class="select-wrap" title="Focus run or flock">
+            <select id="run-select" aria-label="Select Hermes Flock run"></select>
+          </label>
+          <div id="kpi-strip" class="kpi-strip"></div>
+        </div>
+
+        <div id="run-ribbon" class="run-ribbon hidden" aria-label="Quick run switcher"></div>
+
+        <nav class="tabs" role="tablist" aria-label="Hermes Flock views">
+          <button type="button" role="tab" id="tabbtn-overview" class="tab active" data-tab="overview" aria-selected="true">Overview</button>
+          <button type="button" role="tab" id="tabbtn-board" class="tab" data-tab="board" aria-selected="false">Board<span id="count-board" class="tab-count">0</span></button>
+          <button type="button" role="tab" id="tabbtn-workers" class="tab" data-tab="workers" aria-selected="false">Workers<span id="count-workers" class="tab-count">0</span></button>
+          <button type="button" role="tab" id="tabbtn-raw" class="tab" data-tab="raw" aria-selected="false">Raw JSON</button>
+        </nav>
+      </div>
+    </header>
+
+    <main class="main">
+      <!-- Overview -->
+      <section id="tab-overview" class="tab-body active" role="tabpanel" aria-labelledby="tabbtn-overview">
+        <div id="overview-layout" class="overview-layout">
+          <div id="overview-primary" class="stack"></div>
+          <aside id="overview-rail" class="overview-rail stack"></aside>
+        </div>
+      </section>
+
+      <!-- Board -->
+      <section id="tab-board" class="tab-body" role="tabpanel" aria-labelledby="tabbtn-board">
+        <div class="toolbar">
+          <label class="search-box">
+            <svg class="icon" viewBox="0 0 16 16" aria-hidden="true"><circle cx="7" cy="7" r="4.25"/><path d="m10.25 10.25 3.25 3.25"/></svg>
+            <input id="board-search" type="search" placeholder="Filter #seq board by sender, @mention, or content…" autocomplete="off" aria-label="Filter board messages">
+          </label>
+          <label class="switch" title="Auto-scroll to latest post">
+            <input type="checkbox" id="board-follow" checked>
+            <span class="switch-track" aria-hidden="true"></span>
+            <span>Follow</span>
+          </label>
+        </div>
+        <div id="board-feed" class="board-feed"></div>
+      </section>
+
+      <!-- Workers -->
+      <section id="tab-workers" class="tab-body" role="tabpanel" aria-labelledby="tabbtn-workers">
+        <div id="workers-list" class="stack"></div>
+      </section>
+
+      <!-- Raw JSON -->
+      <section id="tab-raw" class="tab-body" role="tabpanel" aria-labelledby="tabbtn-raw">
+        <div class="raw-toolbar">
+          <div class="segmented" role="group" aria-label="Telemetry source">
+            <button type="button" class="raw-btn on" data-raw="snapshot">snapshot</button>
+            <button type="button" class="raw-btn" data-raw="telemetry">flock_live.json</button>
+            <button type="button" class="raw-btn" data-raw="registry">registry.json</button>
+          </div>
+          <span class="spacer"></span>
+          <button id="raw-copy" type="button" class="ghost-btn">Copy JSON</button>
+        </div>
+        <div id="raw-meta" class="raw-meta"></div>
+        <pre id="raw-code" class="raw-code" tabindex="0"></pre>
+      </section>
+    </main>
+  </div>
+
+  <div id="toast" class="toast hidden" role="status" aria-live="polite"></div>
+  <script src="/app.js"></script>
+</body>
+</html>

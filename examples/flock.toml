@@ -1,0 +1,41 @@
+# hermes-flock example configuration
+# Place at ./flock.toml or ~/.hermes-flock.toml (or pass --config path/to/flock.toml)
+
+default_profile = "auto"
+backend = "hermes"  # Set to "mock" (or HERMES_FLOCK_MOCK=1) for zero-API dry runs
+timeout_seconds = 300
+
+[worktree]
+symlink_deps = [".venv", "node_modules"]
+copy_files = []  # e.g. [".env"]
+auto_cleanup_losers = false
+
+# Cognitive role overrides (auto-mapped from your discovered Hermes catalog when omitted)
+[roles.architect]
+model = "claude-opus-4"
+profile = "auto"
+
+[roles.builder]
+model = "gpt-5"
+profile = "auto"
+
+[roles.verifier]
+model = "deepseek-r1"
+profile = "auto"
+
+[roles.scout]
+model = "gemini-2.5-pro"
+profile = "auto"
+
+[roles.fast]
+model = "grok-3"
+profile = "auto"
+
+# Optional preset panels for cross-family council and git-worktree race topologies
+[presets.council_balanced]
+proposers = ["claude-opus-4", "gpt-5", "deepseek-r1"]
+judge = "gemini-2.5-pro"
+
+[presets.race_balanced]
+racers = ["claude-opus-4", "gpt-5"]
+judge = "gemini-2.5-pro"
